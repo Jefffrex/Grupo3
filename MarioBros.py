@@ -41,8 +41,30 @@ while running:
                 vel_y = salto  # Aplica velocidad hacia arriba
                 en_suelo = False  # Ya no está en el suelo
 
-#Borra esto y pega el codigo que te pase Compañero Heimer
 
+# # JLY - Lógica de gravedad y caída
+    vel_y += gravedad  # Aumenta la velocidad de caída
+    mario_y += vel_y  # Actualiza la posición en Y
+
+    # Evitar que Mario atraviese el suelo
+    if mario_y > suelo_y - 120:
+        mario_y = suelo_y - 120
+        en_suelo = True
+        vel_y = 0  # Detener la velocidad de caída
+
+    # Dibujar suelo
+    pygame.draw.rect(screen, (139, 69, 19), suelo_rect)  # Color marrón
+    # Dibujar a Mario en pantalla
+    screen.blit(mario_img, (mario_x, mario_y))
+
+    # Actualizar pantalla
+    pygame.display.update()
+
+    # Control de FPS
+    pygame.time.delay(30)
+
+# Salir de pygame
+pygame.quit()
 
 def clear():
     os.system('cls' if os.name == 'nt' else 'clear')
